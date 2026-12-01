@@ -1,1 +1,0 @@
-create or refresh materialized view cn_daily_customer_books comment "Daily number of books per customer in China" as select customer_id, f_name, l_name, date_trunc("DD",order_timestamp) as order_date, sum(quantity) as books_counts from orders_cleaned where country = "China" group by customer_id, f_name, l_name, order_date;
